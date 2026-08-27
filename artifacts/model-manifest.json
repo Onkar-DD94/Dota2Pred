@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "project_version": "0.1.0",
+  "artifact_set": "completed-match-20260827",
+  "generated_at": "2026-08-27T14:42:26.532908+00:00",
+  "artifact_policy": "Model binaries are distributed through trusted releases, not Git.",
+  "warning": "Completed-match metrics contain final-state leakage and are not live forecasts.",
+  "training_context": {
+    "source": "Local ranked OpenDota patch 7.41 collection",
+    "feature_schema": "118 detailed final-match inputs",
+    "split": "Chronological 70% train / 15% validation / 15% test",
+    "cutoff_policy": "Final state; not valid for pre-match or live forecasting"
+  },
+  "files": [
+    {
+      "name": "dota2_xgboost_model_latest.pkl",
+      "bytes": 1053036,
+      "sha256": "d98f42be1b4d549fe5192eb16ef0a5865a4e41a5dd82fa834841ed971bed320f"
+    },
+    {
+      "name": "dota2_random_forest_latest.pkl",
+      "bytes": 7869138,
+      "sha256": "b9ee1eadbd71b29eeaa2a5a3de0aafa2ffeaf0d606e2199741af4d2dca90b91e"
+    },
+    {
+      "name": "dota2_hybrid_latest.pkl",
+      "bytes": 8971567,
+      "sha256": "b4761d5fab0ba113b63d54da792f662adcaac0e2b567fba07b43ac684e710095"
+    }
+  ],
+  "comparison_report": {
+    "xgboost": {
+      "accuracy": 0.9890929965556832,
+      "auc": 0.9985951621477936,
+      "brier_score": 0.008084203116595745,
+      "log_loss": 0.03505614399909973,
+      "precision": 0.9864158829676071,
+      "recall": 0.9936842105263158,
+      "f1": 0.9900367068694285,
+      "training_seconds": 0.544589500001166
+    },
+    "random_forest": {
+      "accuracy": 0.9885189437428243,
+      "auc": 0.9989560074428495,
+      "brier_score": 0.00972624958618815,
+      "log_loss": 0.051271652932087616,
+      "precision": 0.9833679833679834,
+      "recall": 0.9957894736842106,
+      "f1": 0.9895397489539749,
+      "training_seconds": 1.471126500000537
+    },
+    "hybrid": {
+      "accuracy": 0.9885189437428243,
+      "auc": 0.9990005316321104,
+      "brier_score": 0.0083075350983199,
+      "log_loss": 0.04611413607504908,
+      "precision": 0.984375,
+      "recall": 0.9947368421052631,
+      "f1": 0.9895287958115183,
+      "training_seconds": 2.1343353999982355
+    },
+    "winner_by_auc": "hybrid",
+    "winner_by_log_loss": "xgboost",
+    "test_rows": 1742
+  }
+}

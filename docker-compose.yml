@@ -1,0 +1,52 @@
+services:
+  # Streamlit Dashboard
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dota2pred-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STEAM_WEB_API_KEY=${STEAM_WEB_API_KEY:-}
+      - DASHBOARD_PUBLIC_URL=${DASHBOARD_PUBLIC_URL:-http://localhost:8501}
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    command: python -m streamlit run streamlit_app.py --server.address=0.0.0.0 --server.port=8501
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8501/_stcore/health').raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped
+
+  # FastAPI Prediction Server
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dota2pred-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    command: python -c "from src.api.prediction_api import PredictionAPI; api = PredictionAPI(model_path='./models/dota2_xgboost_model_latest.pkl'); api.run(host='0.0.0.0', port=8000)"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  models:
+  data:

@@ -1,0 +1,22 @@
+[
+  {
+    "match_id": 9000000001,
+    "lobby_type": 7,
+    "game_time": 900,
+    "radiant_lead": 2500,
+    "radiant_score": 12,
+    "dire_score": 8,
+    "players": [
+      {"account_id": 0, "hero_id": 1, "team": 0, "team_slot": 0},
+      {"account_id": 0, "hero_id": 2, "team": 0, "team_slot": 1},
+      {"account_id": 0, "hero_id": 3, "team": 0, "team_slot": 2},
+      {"account_id": 0, "hero_id": 4, "team": 0, "team_slot": 3},
+      {"account_id": 0, "hero_id": 5, "team": 0, "team_slot": 4},
+      {"account_id": 0, "hero_id": 6, "team": 1, "team_slot": 0},
+      {"account_id": 0, "hero_id": 7, "team": 1, "team_slot": 1},
+      {"account_id": 0, "hero_id": 8, "team": 1, "team_slot": 2},
+      {"account_id": 0, "hero_id": 9, "team": 1, "team_slot": 3},
+      {"account_id": 0, "hero_id": 10, "team": 1, "team_slot": 4}
+    ]
+  }
+]

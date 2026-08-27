@@ -1,0 +1,12 @@
+# Supported on Python 3.11-3.13. Versions mirror the validated environment.
+fastapi==0.141.1
+numpy==2.5.2
+pandas==3.0.5
+pyarrow==24.0.0
+pydantic==2.13.4
+PyYAML==6.0.3
+requests==2.34.2
+scikit-learn==1.9.0
+streamlit==1.61.1
+uvicorn==0.52.4
+xgboost==3.4.1

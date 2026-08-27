@@ -1,0 +1,32 @@
+[project]
+name = "dota2pred"
+version = "0.1.0"
+description = "Ranked Dota 2 data collection and leakage-aware match prediction"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { file = "LICENSE" }
+dependencies = [
+  "fastapi==0.141.1",
+  "numpy==2.5.2",
+  "pandas==3.0.5",
+  "pyarrow==24.0.0",
+  "pydantic==2.13.4",
+  "PyYAML==6.0.3",
+  "requests==2.34.2",
+  "scikit-learn==1.9.0",
+  "streamlit==1.61.1",
+  "uvicorn==0.52.4",
+  "xgboost==3.4.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312", "py313"]
+
+[tool.isort]
+profile = "black"
+line_length = 100

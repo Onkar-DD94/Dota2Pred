@@ -1,0 +1,58 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python environments, caches, coverage, and build output
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Generated datasets and databases
+/data/*
+!/data/examples/
+!/data/examples/**
+/collected_data/
+*.parquet
+*.jsonl
+*.db
+*.sqlite
+*.sqlite3
+
+# Trained model binaries and generated comparison reports
+/models/
+*.pkl
+*.joblib
+
+# Runtime output
+*.log
+training_output.txt
+
+# Notebook output and checkpoints
+.ipynb_checkpoints/
+/notebooks/.ipynb_checkpoints/
+
+# Local editor and agent state
+.vscode/
+.idea/
+.agents/
+.claude/
+.codex/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini

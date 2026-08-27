@@ -1,0 +1,6 @@
+[flake8]
+max-line-length = 160
+extend-ignore = E203,W503
+exclude = .git,.venv,.pytest_cache,.pytest_tmp,data,models,collected_data
+per-file-ignores =
+    fetch_training_data.py:E402,F541
