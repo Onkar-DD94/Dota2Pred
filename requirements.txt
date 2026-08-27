@@ -7,6 +7,6 @@ pydantic==2.13.4
 PyYAML==6.0.3
 requests==2.34.2
 scikit-learn==1.9.0
-streamlit==1.61.1
+streamlit==1.62.0
 uvicorn==0.52.4
 xgboost==3.4.1
